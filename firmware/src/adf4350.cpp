@@ -21,8 +21,8 @@
 
 #include "Arduino.h"
 #include "SPI.h"
-#include <ADF4350.h>
-#include <sweep_array.h>
+#include "adf4350.h"
+#include "sweep_array.h"
 
 
 
@@ -287,7 +287,10 @@ int ADF4350::get_avg_ADC(){
     int count = 6;
     for(int i = 0; i < count; i++){
       int val = analogReadMilliVolts(_ADCpin);
-      while(val > MAXVAL){val = analogReadMilliVolts(_ADCpin);}
+      while(val > MAXVAL){
+        delay(1); // Relinquish CPU to FreeRTOS scheduler
+        val = analogReadMilliVolts(_ADCpin);
+      }
       output += val;
     }
     return output / count;
