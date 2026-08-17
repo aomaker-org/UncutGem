@@ -287,7 +287,15 @@ int ADF4350::get_avg_ADC(){
     int count = 6;
     for(int i = 0; i < count; i++){
       int val = analogReadMilliVolts(_ADCpin);
-      while(val > MAXVAL){val = analogReadMilliVolts(_ADCpin);}
+      int timeout = 0;
+      while(val > MAXVAL && timeout < 100){
+        delay(1);
+        val = analogReadMilliVolts(_ADCpin);
+        timeout++;
+      }
+      if (val > MAXVAL) {
+        val = 0; // Or keep the last value or 0 on timeout. Let's return 0 on timeout so it doesn't skew high.
+      }
       output += val;
     }
     return output / count;
