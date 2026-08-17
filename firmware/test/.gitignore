@@ -1,0 +1,6 @@
+*.o
+run_tests
+test_adf4350_source.cpp
+test_sweep_array.h
+test_adf4350_header.h
+test_adf4350_header.cpp
