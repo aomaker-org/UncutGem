@@ -98,6 +98,9 @@ class ADF4350
         void setR5();
         void writeRegister(byte[4]);
         int  get_avg_ADC();
+
+        friend void test_get_avg_ADC();
+        friend void test_get_avg_ADC_timeout();
 };
  
 

@@ -21,7 +21,7 @@
 
 #include "Arduino.h"
 #include "SPI.h"
-#include <ADF4350.h>
+#include "adf4350.h"
 #include <sweep_array.h>
 
 
@@ -287,7 +287,12 @@ int ADF4350::get_avg_ADC(){
     int count = 6;
     for(int i = 0; i < count; i++){
       int val = analogReadMilliVolts(_ADCpin);
-      while(val > MAXVAL){val = analogReadMilliVolts(_ADCpin);}
+      int timeout = 1000;
+      while(val > MAXVAL && timeout > 0){
+        delay(1);
+        val = analogReadMilliVolts(_ADCpin);
+        timeout--;
+      }
       output += val;
     }
     return output / count;
